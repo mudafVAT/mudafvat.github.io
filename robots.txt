@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mudafvat.github.io/sitemap.xml
