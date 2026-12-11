@@ -47,7 +47,7 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 </style>
 <header class="top"><div class="in">
-<div><div class="brand"><span class="mark"></span>مُضاف | Mudaf<nav class="qn" aria-label="الأدوات"><a href="#tools" data-tool="quiz">اختبر نفسك</a><a href="#tools" data-tool="calc">حاسبات</a><a href="#tools" data-tool="gloss">المصطلحات</a><a href="#tools" data-tool="prof">وش يخصني؟</a></nav></div>
+<div><div class="brand"><span class="mark"></span>مُضاف | Mudaf<nav class="qn" aria-label="الأدوات"><a href="#tools" data-tool="quiz">اختبر نفسك</a><a href="#tools" data-tool="calc">حاسبات</a><a href="#tools" data-tool="gloss">المصطلحات</a><a href="#tools" data-tool="prof">وش يخصني؟</a><a href="#ask">استفسارات</a></nav></div>
 <h1>اللائحة التنفيذية لضريبة القيمة المضافة، مادة مادة</h1>
 <p class="sub">كل مادة مبسّطة في صورة. ابحث برقم المادة أو بالموضوع، أو تصفّح الأبواب.</p><div class="stats"><span><b>79</b> مادة + 3 مكررة</span><span><b>10</b> أبواب</span><span><b>111</b> صورة توضيحية</span></div></div>
 <div><label class="srch" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -122,6 +122,18 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 .po h4{margin:18px 0 10px}.pa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
 .pa a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14.5px}.pa a b{color:var(--vi2);min-width:34px}
 @media (prefers-color-scheme:dark){.qo button.ok{background:#12351f;color:#b8f0cc}.qo button.no{background:#3a1515;color:#ffc9c9}.badge.warn{background:#3a1515;color:#ffc9c9}.badge.mid{background:#3a2c0d;color:#ffe2a8}.badge.ok{background:#12351f;color:#b8f0cc}}
+.ask{max-width:1240px;margin:0 auto 28px;padding:0 max(4vw,16px)}
+.askc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 32px}
+.askh h2{margin:0;font-size:clamp(22px,2.6vw,30px)}.askh p{color:var(--mute);margin:6px 0 0;line-height:1.8}
+#af label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:12px}
+#af input,#af select,#af textarea{display:block;width:100%;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:500 16px "IBM Plex Sans Arabic",sans-serif;min-height:46px;box-sizing:border-box}
+#af textarea{resize:vertical;line-height:1.7}
+#af input:focus,#af select:focus,#af textarea:focus{outline:2px solid var(--vi);outline-offset:0}
+.ar2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.hp{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.afa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#ast{font-size:14px}#ast.ok{color:#1f9d55}#ast.err{color:#d64545}
+.askbtn{margin-top:10px}
+@media(max-width:820px){.askc{grid-template-columns:minmax(0,1fr)}.ar2{grid-template-columns:minmax(0,1fr)}}
 .foot2{max-width:1240px;margin:8px auto 0;padding:0 max(4vw,16px) 48px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .fcard{background:var(--paper);border:1px solid var(--line,#e6e3f5);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
@@ -137,7 +149,7 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 <aside class="idx" id="idx" aria-label="فهرس المواد"></aside>
 <section class="view" id="view" aria-live="polite">
 <div class="vh"><div><p class="ch"><span id="vch"></span> · <span id="vn"></span></p><h2 id="vt"></h2></div>
-<div class="acts"><a class="btn pri" id="vx" href="#" target="_blank" rel="noopener">افتح المنشور في X</a><a class="btn" id="vo" href="#" target="_blank" rel="noopener">النص الرسمي (PDF)</a><button class="btn" id="cp" type="button">نسخ رابط المادة</button></div></div>
+<div class="acts"><a class="btn pri" id="vx" href="#" target="_blank" rel="noopener">افتح المنشور في X</a><a class="btn" id="vo" href="#" target="_blank" rel="noopener">النص الرسمي (PDF)</a><button class="btn" id="cp" type="button">نسخ رابط المادة</button><button class="btn" id="aq" type="button">اسأل عن المادة</button></div></div>
 <div class="pages" id="pg"></div>
 <div class="share"><span>شارك المادة:</span><a class="sb" id="sw" target="_blank" rel="noopener">واتساب</a><a class="sb" id="sx" target="_blank" rel="noopener">X</a><a class="sb" id="sl" target="_blank" rel="noopener">LinkedIn</a><span class="hint">اضغط على الصورة لتكبيرها</span></div>
 <div class="vg" id="vg" hidden></div>
@@ -157,6 +169,16 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 <div class="tp" id="p-gloss" hidden><input id="gq" type="search" class="gs" placeholder="ابحث عن مصطلح…" aria-label="ابحث في المصطلحات"><div class="gg" id="gl"></div></div>
 <div class="tp" id="p-prof" hidden><p class="pi">اختر وضعك ونطلع لك المواد اللي تهمك:</p><div class="pg" id="pl"></div><div id="po" class="po"></div></div>
 </section>
+<section class="ask" id="ask" aria-label="استفسارات">
+<div class="askc"><div class="askh"><h2>عندك استفسار؟</h2><p>اكتب سؤالك أو ملاحظتك، ويوصلنا على إيميل مُضاف ونرد عليك إن شاء الله.</p></div>
+<form id="af" novalidate style="position:relative">
+<div class="ar2"><label>الاسم (اختياري)<input name="name" autocomplete="name"></label><label>إيميلك<input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com"></label></div>
+<div class="ar2"><label>نوع الاستفسار<select name="type"><option>سؤال عن مادة</option><option>ملاحظة على المحتوى</option><option>اقتراح</option><option>أخرى</option></select></label><label>رقم المادة (اختياري)<input name="article" id="aart" inputmode="numeric" placeholder="مثال: 53"></label></div>
+<label>رسالتك<textarea name="message" required rows="5" placeholder="اكتب استفسارك هنا…"></textarea></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<div class="afa"><button class="btn pri" type="submit" id="asb">أرسل الاستفسار</button><span id="ast" aria-live="polite"></span></div>
+<p class="cnote">الردود للإرشاد العام، وما تُعد استشارة ضريبية. لا تكتب بيانات حساسة مثل الرقم الضريبي أو أرقام الحسابات.</p>
+</form></div></section>
 <footer class="foot2">
  <div class="fgrid">
   <div class="fcard">
@@ -357,5 +379,17 @@ function pRender(){$('pl').innerHTML=PROF.map((p,i)=>`<button type="button" data
  const o=$('po');if(prof<0){o.innerHTML='';return}const P=PROF[prof];
  o.innerHTML=`<h4>المواد اللي تهمك: ${esc(P[1])}</h4><div class="pa">${P[3].map(k=>{const j=byKey[k];return `<a href="#" data-art="${k}"><b>${esc(items[j].num)}</b>${esc(items[j].title)}</a>`}).join('')}</div>`}
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prof=+b.dataset.p===prof?-1:+b.dataset.p;pRender();if(prof>=0&&innerWidth<=820)$('po').scrollIntoView({behavior:'smooth',block:'start'})}});pRender();
+/* inquiries */
+$('aq').addEventListener('click',()=>{$('aart').value=items[cur].num;$('ask').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('af').message.focus(),500)});
+$('af').addEventListener('submit',async e=>{e.preventDefault();const F=$('af'),st=$('ast');st.className='';
+ if(!F.email.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email.value)){st.textContent='اكتب إيميل صحيح عشان نقدر نرد عليك.';st.className='err';F.email.focus();return}
+ if(!F.message.value.trim()){st.textContent='اكتب رسالتك.';st.className='err';F.message.focus();return}
+ if(F._honey.value)return;
+ const b=$('asb');b.disabled=true;st.textContent='جاري الإرسال…';
+ const data={name:F.name.value||'—',email:F.email.value,'نوع الاستفسار':F.type.value,'رقم المادة':F.article.value||'—','الرسالة':F.message.value,_subject:'استفسار جديد من موقع مُضاف: '+F.type.value+(F.article.value?' (المادة '+F.article.value+')':''),_template:'table',_replyto:F.email.value};
+ try{const r=await fetch('https://formsubmit.co/ajax/Mudaf.vat@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)==='true'){st.textContent='وصلنا استفسارك، شكرًا لك ✨ نرد عليك قريب إن شاء الله.';st.className='ok';F.reset()}else throw 0}
+ catch(err){const body=encodeURIComponent('نوع الاستفسار: '+F.type.value+'\nرقم المادة: '+(F.article.value||'—')+'\n\n'+F.message.value);st.innerHTML='ما قدرنا نرسل من هنا. <a href="mailto:Mudaf.vat@gmail.com?subject='+encodeURIComponent('استفسار من موقع مُضاف')+'&body='+body+'">أرسلها بالإيميل مباشرة</a>';st.className='err'}
+ b.disabled=false});
 }
 </script></body></html>
