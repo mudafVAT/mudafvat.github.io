@@ -47,7 +47,7 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 </style>
 <header class="top"><div class="in">
-<div><div class="brand"><span class="mark"></span>مُضاف | Mudaf<nav class="qn" aria-label="الأدوات"><a href="#tools" data-tool="quiz">اختبر نفسك</a><a href="#tools" data-tool="calc">حاسبات</a><a href="#tools" data-tool="gloss">المصطلحات</a><a href="#tools" data-tool="prof">وش يخصني؟</a><a href="#ask">استفسارات</a></nav></div>
+<div><div class="brand"><span class="mark"></span>مُضاف | Mudaf<nav class="qn" aria-label="الأدوات"><a href="#tools" data-tool="quiz">اختبر نفسك</a><a href="#tools" data-tool="calc">حاسبات</a><a href="#tools" data-tool="gloss">المصطلحات</a><a href="#tools" data-tool="prof">وش يخصني؟</a><a href="#join" id="jopen">تواصل معنا</a><a href="#ask">استفسارات</a></nav></div>
 <h1>اللائحة التنفيذية لضريبة القيمة المضافة، مادة مادة</h1>
 <p class="sub">كل مادة مبسّطة في صورة. ابحث برقم المادة أو بالموضوع، أو تصفّح الأبواب.</p><div class="stats"><span><b>79</b> مادة + 3 مكررة</span><span><b>10</b> أبواب</span><span><b>111</b> صورة توضيحية</span></div></div>
 <div><label class="srch" for="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -133,7 +133,17 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 .hp{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .afa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#ast{font-size:14px}#ast.ok{color:#1f9d55}#ast.err{color:#d64545}
 .askbtn{margin-top:10px}
+#jf label.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;line-height:1.7}#jf label.chk input{width:20px;height:20px;min-height:0;margin:3px 0 0;flex:none;accent-color:var(--vi)}
+#jf label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:12px}#jf input:not([type=checkbox]),#jf select{display:block;width:100%;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:500 16px "IBM Plex Sans Arabic",sans-serif;min-height:46px;box-sizing:border-box}#jf input:focus,#jf select:focus{outline:2px solid var(--vi);outline-offset:0}
+#jst{font-size:14px}#jst.ok{color:#1f9d55}#jst.err{color:#d64545}
 @media(max-width:820px){.askc{grid-template-columns:minmax(0,1fr)}.ar2{grid-template-columns:minmax(0,1fr)}}
+.jm{position:fixed;inset:0;z-index:60;background:rgba(10,8,20,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}.jm[hidden]{display:none}
+.jmc{position:relative;width:min(100%,520px);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:22px;padding:26px clamp(18px,4vw,30px) 18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.jmh{text-align:center;margin-bottom:14px}.jmh .mark{display:inline-block;margin-bottom:6px}.jmh h2{margin:0;font-size:24px}.jmh p{margin:6px 0 0;color:var(--mute);line-height:1.8;font-size:14.5px}
+.jmx{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}
+.jms{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px;padding:0 12px}.jms:hover{color:var(--vi2)}
+.jmc .ar2{grid-template-columns:minmax(0,1fr)}
+.jm.gate .jmx,.jm.gate .jms{display:none}.jm.gate{background:rgba(10,8,20,.82)}
 .foot2{max-width:1240px;margin:8px auto 0;padding:0 max(4vw,16px) 48px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .fcard{background:var(--paper);border:1px solid var(--line,#e6e3f5);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
@@ -156,6 +166,20 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 <div class="rel" id="rel"></div>
 <div class="nav"><button class="btn" id="prev" type="button">→ المادة السابقة</button><button class="btn" id="next" type="button">المادة التالية ←</button></div>
 </section></main>
+<div class="jm" id="jm" role="dialog" aria-modal="true" aria-labelledby="jmt" hidden><div class="jmc">
+<button class="jmx" id="jmx" type="button" aria-label="إغلاق">✕</button>
+<div class="jmh"><span class="mark"></span><h2 id="jmt">أهلًا فيك في مُضاف</h2><p>سجّل اسمك وجوالك وإيميلك عشان تدخل الموقع، ونتواصل معك من فريق مُضاف.</p></div>
+<form id="jf" novalidate style="position:relative">
+<div class="ar2"><label>الاسم<input name="name" required autocomplete="name"></label><label>رقم الجوال<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX"></label></div>
+<label>الإيميل<input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com"></label>
+<label>وش يوصفك؟ (اختياري)<select name="role"><option value="">اختر</option><option>صاحب منشأة</option><option>محاسب أو مختص ضرائب</option><option>طالب</option><option>أخرى</option></select></label>
+<label class="chk"><input type="checkbox" name="consent" required> أوافق إن فريق مُضاف يتواصل معي على رقم الجوال أو الإيميل، وأقدر ألغي موافقتي متى ما بغيت.</label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<div class="afa"><button class="btn pri" type="submit" id="jsb">سجّل وادخل</button><span id="jst" aria-live="polite"></span></div>
+<p class="cnote">نستخدم بياناتك للتواصل معك فقط، وما نشاركها مع أي جهة. ولو تبي نحذفها راسلنا على Mudaf.vat@gmail.com</p>
+</form>
+<button class="jms" id="jms" type="button">تخطّ، أبي أتصفح ←</button>
+</div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden><button class="lbx" id="lbx" type="button" aria-label="إغلاق">✕</button><button class="lbn lbp" id="lbp" type="button" aria-label="السابق">›</button><img id="lbi" alt=""><button class="lbn lbnx" id="lbn" type="button" aria-label="التالي">‹</button><p class="lbc" id="lbc"></p></div>
 <section class="tools" id="tools" aria-label="أدوات">
 <div class="th"><h2>أدوات مُضاف</h2><p>اختبر فهمك، احسب ضريبتك ومواعيدك، وتعرّف على المصطلحات.</p></div>
@@ -391,5 +415,30 @@ $('af').addEventListener('submit',async e=>{e.preventDefault();const F=$('af'),s
   if(r.ok&&String(j.success)==='true'){st.textContent='وصلنا استفسارك، شكرًا لك ✨ نرد عليك قريب إن شاء الله.';st.className='ok';F.reset()}else throw 0}
  catch(err){const body=encodeURIComponent('نوع الاستفسار: '+F.type.value+'\nرقم المادة: '+(F.article.value||'—')+'\n\n'+F.message.value);st.innerHTML='ما قدرنا نرسل من هنا. <a href="mailto:Mudaf.vat@gmail.com?subject='+encodeURIComponent('استفسار من موقع مُضاف')+'&body='+body+'">أرسلها بالإيميل مباشرة</a>';st.className='err'}
  b.disabled=false});
+/* join list */
+const normPhone=v=>{let d=toLat(v).replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return /^5\d{8}$/.test(d)?'+966'+d:null};
+$('jf').addEventListener('submit',async e=>{e.preventDefault();const F=$('jf'),st=$('jst');st.className='';
+ if(!F.name.value.trim()){st.textContent='اكتب اسمك.';st.className='err';F.name.focus();return}
+ const ph=normPhone(F.phone.value);if(!ph){st.textContent='اكتب رقم جوال سعودي صحيح، مثل 05XXXXXXXX.';st.className='err';F.phone.focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email.value.trim())){st.textContent='اكتب إيميل صحيح.';st.className='err';F.email.focus();return}
+ if(!F.consent.checked){st.textContent='لازم توافق على التواصل عشان نسجلك.';st.className='err';return}
+ if(F._honey.value)return;
+ const b=$('jsb');b.disabled=true;st.textContent='جاري التسجيل…';
+ const data={'الاسم':F.name.value.trim(),'رقم الجوال':ph,'الإيميل':F.email.value.trim(),_replyto:F.email.value.trim(),'الوصف':F.role.value||'—','الموافقة على التواصل':'نعم','التاريخ':new Date().toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}),_subject:'تسجيل جديد في قائمة التواصل: '+F.name.value.trim(),_template:'table'};
+ try{const r=await fetch('https://formsubmit.co/ajax/Mudaf.vat@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)==='true'){st.textContent='تم تسجيلك، شكرًا لك ✨ تفضل تصفح.';st.className='ok';F.reset();window.__jDone&&__jDone(true)}else throw 0}
+ catch(err){st.textContent='صار خلل بسيط في التسجيل، تقدر تتصفح الحين ونرجع نسجلك لاحقًا.';st.className='err';window.__jDone&&__jDone(false)}
+ b.disabled=false});
+/* registration gate (mandatory on first visit) */
+const JK='mudaf_join_v1';const jSeen=()=>{try{return localStorage.getItem(JK)}catch(e){return null}};const jSet=v=>{try{localStorage.setItem(JK,v)}catch(e){}};
+let jGate=false;
+const jOpen=gate=>{jGate=!!gate;$('jm').hidden=false;$('jm').classList.toggle('gate',jGate);document.documentElement.style.overflow='hidden';if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('jf').name.focus(),50)};
+const jClose=()=>{$('jm').hidden=true;document.documentElement.style.overflow=''};
+$('jmx').addEventListener('click',()=>{if(!jGate)jClose()});$('jms').addEventListener('click',()=>{if(!jGate)jClose()});
+$('jm').addEventListener('click',e=>{if(e.target.id==='jm'&&!jGate)jClose()});
+addEventListener('keydown',e=>{if(!$('jm').hidden&&e.key==='Escape'&&!jGate)jClose()});
+$('jopen').addEventListener('click',e=>{e.preventDefault();jOpen(false)});
+window.__jDone=(ok)=>{jSet(ok?'joined':'joined-pending');setTimeout(jClose,ok?1800:3500)};
+if(!jSeen())jOpen(true);
 }
 </script></body></html>
