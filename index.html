@@ -48,7 +48,7 @@ h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:10px 0 6px;letter-spa
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 </style>
 <header class="top home"><div class="hb">
-<div class="bar"><a class="brand" href="#" id="hhome"><span class="mark"></span>مُضاف</a><nav class="qn" aria-label="الأدوات"><a href="#reels">مقاطع</a><a href="#tools" data-tool="quiz">اختبر نفسك</a><a href="#tools" data-tool="calc">حاسبات</a><a href="#tools" data-tool="gloss">المصطلحات</a><a href="#tools" data-tool="prof">وش يخصني؟</a><a href="#join" id="jopen">تواصل معنا</a><a href="#ask">استفسارات</a></nav></div>
+<div class="bar"><a class="brand" href="#" id="hhome"><span class="mark"></span>مُضاف</a><nav class="qn" aria-label="الأقسام"><a href="#reels" data-go="reels"><i>🎬</i>مقاطع</a><a href="#tools" data-tool="quiz"><i>🎯</i>اختبر نفسك</a><a href="#tools" data-tool="calc"><i>🧮</i>حاسبات</a><a href="#tools" data-tool="gloss"><i>📖</i>المصطلحات</a><a href="#tools" data-tool="prof"><i>🧭</i>وش يخصني؟</a><a href="#ask" data-go="ask"><i>💬</i>استفسارات</a><a href="#join" id="jopen" class="qcta"><i>✨</i>انضم لمُضاف</a></nav></div>
 <div class="hg">
 <div class="ha">
 <h1 class="greet"><span id="ggreet">أهلًا فيك</span><span id="gname"></span></h1>
@@ -383,6 +383,16 @@ body{background:radial-gradient(900px 500px at 110% 40%,light-dark(#ece6ff,#1d15
 .pcap small{color:#2BD4A4;font-weight:700;font-size:12px}.pcap b{font-size:14px;line-height:1.45}
 @media(max-width:900px){.phone{display:none}}
 @media(prefers-reduced-motion:reduce){.phone{transform:none}}
+</style>
+<style>
+.bar .qn{display:flex;flex-wrap:nowrap;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px -12px rgba(20,5,70,.5);font-size:13.5px}
+.bar .qn a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;border:0;opacity:1;padding:7px 12px 7px 14px;border-radius:999px;font-weight:600;white-space:nowrap;transition:background .15s,transform .15s}
+.bar .qn a i{font-style:normal;font-size:15px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);transition:transform .2s}
+.bar .qn a:hover{background:rgba(255,255,255,.16)}.bar .qn a:hover i{transform:scale(1.15) rotate(-8deg)}
+.bar .qn a:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.bar .qn a.qcta{background:#fff;color:#4a2fd0;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}.bar .qn a.qcta i{background:#efeaff}
+.bar .qn a.qcta:hover{background:#fff;transform:translateY(-1px)}
+@media(max-width:1180px){.bar .qn a:not(.qcta){font-size:0;gap:0;padding:6px}.bar .qn a:not(.qcta) i{font-size:16px;width:30px;height:30px}}
 </style>
 <script>
 {
