@@ -432,6 +432,7 @@ function pRender(){$('pl').innerHTML=PROF.map((p,i)=>`<button type="button" data
  const o=$('po');if(prof<0){o.innerHTML='';return}const P=PROF[prof];
  o.innerHTML=`<h4>المواد اللي تهمك: ${esc(P[1])}</h4><div class="pa">${P[3].map(k=>{const j=byKey[k];return `<a href="#" data-art="${k}"><b>${esc(items[j].num)}</b>${esc(items[j].title)}</a>`}).join('')}</div>`}
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prof=+b.dataset.p===prof?-1:+b.dataset.p;pRender();if(prof>=0&&innerWidth<=820)$('po').scrollIntoView({behavior:'smooth',block:'start'})}});pRender();
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxM_dmJPSXUctwkvNXNRKi4MXuMrtr-WSTT9HWO1NHRvs3hRlJ4UCuR2ceu_qV58bg/exec';
 /* inquiries */
 $('aq').addEventListener('click',()=>{$('aart').value=items[cur].num;$('ask').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('af').message.focus(),500)});
 $('af').addEventListener('submit',async e=>{e.preventDefault();const F=$('af'),st=$('ast');st.className='';
@@ -439,9 +440,9 @@ $('af').addEventListener('submit',async e=>{e.preventDefault();const F=$('af'),s
  if(!F.message.value.trim()){st.textContent='اكتب رسالتك.';st.className='err';F.message.focus();return}
  if(F._honey.value)return;
  const b=$('asb');b.disabled=true;st.textContent='جاري الإرسال…';
- const data={name:F.name.value||'—',email:F.email.value,'نوع الاستفسار':F.type.value,'رقم المادة':F.article.value||'—','الرسالة':F.message.value,_subject:'استفسار جديد من موقع مُضاف: '+F.type.value+(F.article.value?' (المادة '+F.article.value+')':''),_template:'table',_replyto:F.email.value};
- try{const r=await fetch('https://formsubmit.co/ajax/Mudaf.vat@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
-  if(r.ok&&String(j.success)==='true'){st.textContent='وصلنا استفسارك، شكرًا لك ✨ نرد عليك قريب إن شاء الله.';st.className='ok';F.reset()}else throw 0}
+ const data={kind:'inquiry',name:F.name.value||'',email:F.email.value,type:F.type.value,article:F.article.value||'',message:F.message.value,_honey:F._honey.value};
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  st.textContent='وصلنا استفسارك، شكرًا لك ✨ نرد عليك قريب إن شاء الله.';st.className='ok';F.reset()}
  catch(err){const body=encodeURIComponent('نوع الاستفسار: '+F.type.value+'\nرقم المادة: '+(F.article.value||'—')+'\n\n'+F.message.value);st.innerHTML='ما قدرنا نرسل من هنا. <a href="mailto:Mudaf.vat@gmail.com?subject='+encodeURIComponent('استفسار من موقع مُضاف')+'&body='+body+'">أرسلها بالإيميل مباشرة</a>';st.className='err'}
  b.disabled=false});
 /* join list */
@@ -452,9 +453,9 @@ $('jf').addEventListener('submit',async e=>{e.preventDefault();const F=$('jf'),s
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email.value.trim())){st.textContent='اكتب إيميل صحيح.';st.className='err';F.email.focus();return}
  if(F._honey.value)return;
  const b=$('jsb');b.disabled=true;st.textContent='جاري التسجيل…';
- const data={'الاسم':F.name.value.trim(),'رقم الجوال':ph,'الإيميل':F.email.value.trim(),_replyto:F.email.value.trim(),'الوصف':F.role.value||'—','التاريخ':new Date().toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}),_subject:'تسجيل جديد في قائمة التواصل: '+F.name.value.trim(),_template:'table'};
- try{const r=await fetch('https://formsubmit.co/ajax/Mudaf.vat@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
-  if(r.ok&&String(j.success)==='true'){st.textContent='تم تسجيلك، شكرًا لك ✨ تفضل تصفح.';st.className='ok';F.reset();window.__jDone&&__jDone(true)}else throw 0}
+ const data={kind:'join',name:F.name.value.trim(),phone:ph,email:F.email.value.trim(),role:F.role.value||'',_honey:F._honey.value};
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  st.textContent='تم تسجيلك، شكرًا لك ✨ تفضل تصفح.';st.className='ok';F.reset();window.__jDone&&__jDone(true)}
  catch(err){st.textContent='صار خلل بسيط في التسجيل، تقدر تتصفح الحين ونرجع نسجلك لاحقًا.';st.className='err';window.__jDone&&__jDone(false)}
  b.disabled=false});
 /* registration gate (mandatory on first visit) */
